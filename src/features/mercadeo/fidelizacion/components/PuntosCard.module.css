@@ -1,7 +1,6 @@
 .mercadeo-puntos-card {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
     background-color: var(--color-surface);
     border: 1px solid var(--color-bg-secondary);
     border-radius: var(--radius-md);
@@ -10,6 +9,13 @@
     font-family: var(--font-body);
     max-width: 350px;
     margin: 1rem 0;
+}
+
+.mercadeo-puntos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
 }
 
 .mercadeo-puntos-info h3 {
