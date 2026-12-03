@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { mercadeoService } from '../../services/mercadeoService'
 import styles from './CuponActivoCard.module.css'
 
-export default function CuponActivoCard() {
+export default function CuponActivoCard({ cuponExterno }) {
   const [cupon, setCupon] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -27,7 +27,7 @@ export default function CuponActivoCard() {
     }
   }, [])
 
-  if (cargando) {
+  if (cargando && !cuponExterno) {
     return (
       <article className="mercadeo-cupon-card" aria-busy="true">
         <p className={styles.meta}>Cargando cupón aplicado…</p>
@@ -35,7 +35,7 @@ export default function CuponActivoCard() {
     )
   }
 
-  if (error) {
+  if (error && !cuponExterno) {
     return (
       <article className="mercadeo-cupon-card mercadeo-cupon-invalido" role="alert">
         <p className={styles.errorTexto}>{error}</p>
@@ -43,7 +43,9 @@ export default function CuponActivoCard() {
     )
   }
 
-  if (!cupon) {
+  const cuponActual = cuponExterno || cupon
+
+  if (!cuponActual) {
     return (
       <article className="mercadeo-cupon-card">
         <p className={styles.meta}>No hay un cupón aplicado actualmente.</p>
@@ -51,17 +53,17 @@ export default function CuponActivoCard() {
     )
   }
 
-  const esValido = Boolean(cupon.vigente)
-  const etiquetaEstado = cupon.estado || (esValido ? 'Válido' : 'Expirado')
+  const esValido = Boolean(cuponActual.vigente)
+  const etiquetaEstado = cuponActual.estado || (esValido ? 'Válido' : 'Expirado')
 
   return (
     <article className={`mercadeo-cupon-card ${esValido ? 'mercadeo-cupon-valido' : 'mercadeo-cupon-invalido'}`}>
       <div className={styles.header}>
         <span className={styles.etiqueta}>Cupón aplicado:</span>
-        <strong className={styles.codigo}>{cupon.codigoCupon}</strong>
+        <strong className={styles.codigo}>{cuponActual.codigoCupon}</strong>
         <span className={styles.badge}>{etiquetaEstado}</span>
       </div>
-      <p className={styles.descripcion}>{cupon.descripcion}</p>
+      <p className={styles.descripcion}>{cuponActual.descripcion}</p>
     </article>
   )
 }

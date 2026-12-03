@@ -23,6 +23,33 @@ export const mercadeoService = {
     }
   },
 
+  async aplicarCupon(payload) {
+    const codigoCupon = String(payload.codigoCupon ?? '').trim().toUpperCase()
+    if (!codigoCupon) {
+      throw new Error('Ingresa un código de cupón antes de continuar.')
+    }
+
+    try {
+      const { data } = await axiosClient.post('/mercadeo/cupones/aplicar', {
+        ...payload,
+        codigoCupon,
+      })
+      cuponActivoActual = {
+        ...data,
+        codigoCupon: data.codigoCupon || codigoCupon,
+      }
+      return cuponActivoActual
+    } catch {
+      const cupon = CUPONES_MOCK[codigoCupon]
+      if (!cupon || !cupon.vigente) {
+        throw new Error(`El código "${codigoCupon}" no existe o no está vigente.`)
+      }
+
+      cuponActivoActual = cupon
+      return cuponActivoActual
+    }
+  },
+
   async getCampanas(params = {}) {
     try {
       const response = await axiosClient.get('/mercadeo/campanas', { params })
