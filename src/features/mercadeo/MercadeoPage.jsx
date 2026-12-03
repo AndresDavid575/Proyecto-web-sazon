@@ -1,11 +1,15 @@
+import CuponActivoCard from './components/CuponActivoCard/CuponActivoCard'
 import styles from './MercadeoPage.module.css'
 
 function MercadeoPage() {
   return (
-    <section className={styles.module}>
-      <h1>Campañas y Puntos</h1>
-      <p>Activa promociones, revisa campañas vigentes y administra beneficios por fidelidad.</p>
-      <article className={styles.placeholderCard}>Placeholder de campañas activas (en construcción).</article>
+    <section className={styles.page}>
+      <header className={styles.header}>
+        <p className={styles.kicker}>Promociones</p>
+        <h1>Mercadeo y Cupones</h1>
+        <p>Consulta el cupón aplicado y su estado actual.</p>
+      </header>
+      <CuponActivoCard />
     </section>
   )
 }
