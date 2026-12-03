@@ -9,6 +9,22 @@ const CUPONES_MOCK = {
     vigente: true,
     estado: 'Válido',
   },
+  NOEL20: {
+    codigoCupon: 'NOEL20',
+    descripcion: '20% de descuento en selección de panadería y galletas',
+    descuento: 20,
+    tipo: 'porcentaje',
+    vigente: true,
+    estado: 'Válido',
+  },
+  VIEJO10: {
+    codigoCupon: 'VIEJO10',
+    descripcion: '10% en temporada anterior',
+    descuento: 10,
+    tipo: 'porcentaje',
+    vigente: false,
+    estado: 'Expirado',
+  },
 }
 
 let cuponActivoActual = CUPONES_MOCK.SAZON15
@@ -47,6 +63,38 @@ export const mercadeoService = {
 
       cuponActivoActual = cupon
       return cuponActivoActual
+    }
+  },
+
+  async validarCodigo(codigo) {
+    const codigoNormalizado = String(codigo ?? '').trim().toUpperCase()
+
+    try {
+      const { data } = await axiosClient.post('/mercadeo/cupones/validar', {
+        codigoCupon: codigoNormalizado,
+      })
+      return {
+        ...data,
+        codigoCupon: data.codigoCupon || codigoNormalizado,
+      }
+    } catch {
+      const cupon = CUPONES_MOCK[codigoNormalizado]
+
+      if (!cupon) {
+        return {
+          codigoCupon: codigoNormalizado,
+          vigente: false,
+          estado: 'Expirado',
+          mensaje: `El código "${codigoNormalizado}" no existe o ya no está vigente.`,
+        }
+      }
+
+      return {
+        ...cupon,
+        mensaje: cupon.vigente
+          ? `Cupón ${cupon.codigoCupon} verificado: ${cupon.descripcion}.`
+          : `El cupón ${cupon.codigoCupon} se encuentra expirado.`,
+      }
     }
   },
 

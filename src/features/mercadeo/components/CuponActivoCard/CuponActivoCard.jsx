@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { mercadeoService } from '../../services/mercadeoService'
 import styles from './CuponActivoCard.module.css'
 
-export default function CuponActivoCard({ cuponExterno }) {
+export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
   const [cupon, setCupon] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -53,8 +53,14 @@ export default function CuponActivoCard({ cuponExterno }) {
     )
   }
 
-  const esValido = Boolean(cuponActual.vigente)
-  const etiquetaEstado = cuponActual.estado || (esValido ? 'Válido' : 'Expirado')
+  const validacionDelCupon =
+    estadoValidacion?.codigoCupon === cuponActual.codigoCupon ? estadoValidacion : null
+  const esValido =
+    typeof validacionDelCupon?.vigente === 'boolean'
+      ? validacionDelCupon.vigente
+      : Boolean(cuponActual.vigente)
+  const etiquetaEstado =
+    validacionDelCupon?.estado || cuponActual.estado || (esValido ? 'Válido' : 'Expirado')
 
   return (
     <article className={`mercadeo-cupon-card ${esValido ? 'mercadeo-cupon-valido' : 'mercadeo-cupon-invalido'}`}>
