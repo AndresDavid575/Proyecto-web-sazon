@@ -1,19 +1,14 @@
-import { FidelizacionProvider, usePuntosUsuario } from '../hooks/usePuntosUsuario.jsx';
+import { usePuntosUsuario } from '../hooks/usePuntosUsuario.jsx';
 import BarraProgreso from './BarraProgreso';
 
-function PuntosCardContenido() {
+export default function PuntosCard() {
   const { puntos, nivel, puntosSiguienteNivel } = usePuntosUsuario();
 
   return (
     <div style={{
-      backgroundColor: '#ffffff',
-      padding: '20px',
-      borderRadius: '12px',
-      boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-      width: '100%',
-      maxWidth: '320px',
-      fontFamily: 'Inter, sans-serif',
-      border: '1px solid #E0E0D5'
+      backgroundColor: '#ffffff', padding: '20px', borderRadius: '12px',
+      boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)', width: '100%', maxWidth: '320px',
+      fontFamily: 'Inter, sans-serif', border: '1px solid #E0E0D5'
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
         <span style={{ color: '#3F4040', fontSize: '14px', fontWeight: '500' }}>Mis puntos</span>
@@ -32,13 +27,5 @@ function PuntosCardContenido() {
         {puntosSiguienteNivel - puntos} puntos para el siguiente nivel
       </p>
     </div>
-  );
-}
-
-export default function PuntosCard() {
-  return (
-    <FidelizacionProvider>
-      <PuntosCardContenido />
-    </FidelizacionProvider>
   );
 }
