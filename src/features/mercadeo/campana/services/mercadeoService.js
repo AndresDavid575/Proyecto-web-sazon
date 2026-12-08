@@ -1,4 +1,6 @@
 const CAMPANAS_KEY = 'sazon.mercadeo.campanas'
+const PARTICIPACIONES_KEY = 'sazon.mercadeo.participaciones'
+const LATENCIA_SIMULADA_MS = 400
 
 const CAMPANAS_INICIALES = [
   {
@@ -24,6 +26,15 @@ const CAMPANAS_INICIALES = [
   },
 ]
 
+function leerParticipaciones() {
+  const guardadas = localStorage.getItem(PARTICIPACIONES_KEY)
+  return guardadas ? JSON.parse(guardadas) : []
+}
+
+function esperar(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
 export const mercadeoService = {
   async listarCampanas() {
     try {
@@ -34,6 +45,38 @@ export const mercadeoService = {
       return CAMPANAS_INICIALES
     } catch (error) {
       console.error('Error consultando campañas', error)
+      throw error
+    }
+  },
+
+  async listarParticipaciones() {
+    try {
+      return leerParticipaciones()
+    } catch (error) {
+      console.error('Error consultando participaciones', error)
+      throw error
+    }
+  },
+
+  async participarCampana(idCampana) {
+    try {
+      if (idCampana === undefined || idCampana === null) {
+        throw new Error('idCampana es obligatorio para participar')
+      }
+
+      await esperar(LATENCIA_SIMULADA_MS)
+
+      const participaciones = leerParticipaciones()
+      if (!participaciones.includes(idCampana)) {
+        localStorage.setItem(
+          PARTICIPACIONES_KEY,
+          JSON.stringify([...participaciones, idCampana]),
+        )
+      }
+
+      return { idCampana, participando: true }
+    } catch (error) {
+      console.error('Error registrando participación', error)
       throw error
     }
   },
