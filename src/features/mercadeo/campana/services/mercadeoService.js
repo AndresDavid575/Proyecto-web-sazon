@@ -1,30 +1,30 @@
+import { CAMPANAS_SEMILLA } from '../data/campanas'
+import { validarSemillaCampanas } from '../utils/campanaSemillaValidator'
+
 const CAMPANAS_KEY = 'sazon.mercadeo.campanas'
 const PARTICIPACIONES_KEY = 'sazon.mercadeo.participaciones'
 const LATENCIA_SIMULADA_MS = 400
 
-const CAMPANAS_INICIALES = [
-  {
-    id: 1,
-    titulo: 'Semana de la pasta',
-    descripcion: 'Cocina 3 recetas con Doria y gana 150 puntos',
-    puntos: 150,
-    vigenciaHasta: '2026-12-30',
-  },
-  {
-    id: 2,
-    titulo: 'Mes del chocolate',
-    descripcion: 'Prepara 2 postres con productos Noel y gana 80 puntos',
-    puntos: 80,
-    vigenciaHasta: '2026-12-15',
-  },
-  {
-    id: 3,
-    titulo: 'Navidad en casa',
-    descripcion: 'Comparte una receta navideña con la comunidad y gana 50 puntos',
-    puntos: 50,
-    vigenciaHasta: '2026-12-24',
-  },
-]
+function leerCampanasGuardadas() {
+  const guardadas = localStorage.getItem(CAMPANAS_KEY)
+  return guardadas ? JSON.parse(guardadas) : []
+}
+
+function completarConSemilla(guardadas) {
+  const idsGuardados = new Set(guardadas.map((campana) => campana.id))
+  const faltantes = CAMPANAS_SEMILLA.filter((campana) => !idsGuardados.has(campana.id))
+  return [...guardadas, ...faltantes]
+}
+
+function obtenerCampanas() {
+  const campanas = completarConSemilla(leerCampanasGuardadas())
+
+  const { valido, errores } = validarSemillaCampanas(campanas)
+  if (!valido) throw new Error(errores.join(' '))
+
+  localStorage.setItem(CAMPANAS_KEY, JSON.stringify(campanas))
+  return campanas
+}
 
 function leerParticipaciones() {
   const guardadas = localStorage.getItem(PARTICIPACIONES_KEY)
@@ -38,11 +38,7 @@ function esperar(ms) {
 export const mercadeoService = {
   async listarCampanas() {
     try {
-      const guardadas = localStorage.getItem(CAMPANAS_KEY)
-      if (guardadas) return JSON.parse(guardadas)
-
-      localStorage.setItem(CAMPANAS_KEY, JSON.stringify(CAMPANAS_INICIALES))
-      return CAMPANAS_INICIALES
+      return obtenerCampanas()
     } catch (error) {
       console.error('Error consultando campañas', error)
       throw error
@@ -62,6 +58,11 @@ export const mercadeoService = {
     try {
       if (idCampana === undefined || idCampana === null) {
         throw new Error('idCampana es obligatorio para participar')
+      }
+
+      const existe = obtenerCampanas().some((campana) => campana.id === idCampana)
+      if (!existe) {
+        throw new Error(`La campaña ${idCampana} no existe`)
       }
 
       await esperar(LATENCIA_SIMULADA_MS)
