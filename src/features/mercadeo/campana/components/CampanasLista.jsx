@@ -1,9 +1,16 @@
 import { useCampanas } from '../hooks/useCampanas'
+import { useParticipacion } from '../hooks/useParticipacion'
 import CampanaBanner from './CampanaBanner'
 import styles from './campanaBanner.module.css'
 
 function CampanasLista() {
   const { campanas, cargando, error } = useCampanas()
+  const {
+    idsParticipando,
+    idEnProceso,
+    error: errorParticipacion,
+    participar,
+  } = useParticipacion()
 
   if (cargando) {
     return <p role="status" className={styles.estado}>Cargando campañas...</p>
@@ -19,13 +26,21 @@ function CampanasLista() {
 
   return (
     <section aria-label="Campañas de temporada" className={styles.lista}>
+      {errorParticipacion ? (
+        <p role="alert" className={styles.estado}>{errorParticipacion}</p>
+      ) : null}
+
       {campanas.map((campana) => (
         <CampanaBanner
           key={campana.id}
+          idCampana={campana.id}
           titulo={campana.titulo}
           descripcion={campana.descripcion}
           puntos={campana.puntos}
           vigenciaHasta={campana.vigenciaHasta}
+          participando={idsParticipando.includes(campana.id)}
+          cargando={idEnProceso === campana.id}
+          onParticipar={participar}
         />
       ))}
     </section>

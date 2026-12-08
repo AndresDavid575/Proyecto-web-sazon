@@ -32,6 +32,12 @@
   font-size: var(--text-base);
 }
 
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
 .puntos {
   align-self: flex-start;
   padding: var(--space-xs) var(--space-md);
@@ -55,6 +61,12 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .acciones {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
   }
 
   .puntos {
