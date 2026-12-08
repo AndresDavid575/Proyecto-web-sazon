@@ -1,5 +1,7 @@
+import { useMemo } from 'react'
 import { useCampanas } from '../hooks/useCampanas'
 import { useParticipacion } from '../hooks/useParticipacion'
+import { filtrarParticipacionesValidas } from '../utils/campanaSemillaValidator'
 import CampanaBanner from './CampanaBanner'
 import styles from './campanaBanner.module.css'
 
@@ -11,6 +13,11 @@ function CampanasLista() {
     error: errorParticipacion,
     participar,
   } = useParticipacion()
+
+  const idsValidos = useMemo(
+    () => filtrarParticipacionesValidas(campanas, idsParticipando),
+    [campanas, idsParticipando],
+  )
 
   if (cargando) {
     return <p role="status" className={styles.estado}>Cargando campañas...</p>
@@ -38,7 +45,7 @@ function CampanasLista() {
           descripcion={campana.descripcion}
           puntos={campana.puntos}
           vigenciaHasta={campana.vigenciaHasta}
-          participando={idsParticipando.includes(campana.id)}
+          participando={idsValidos.includes(campana.id)}
           cargando={idEnProceso === campana.id}
           onParticipar={participar}
         />
