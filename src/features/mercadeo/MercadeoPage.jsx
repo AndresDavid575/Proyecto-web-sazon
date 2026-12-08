@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 // ===== IMPORTS · Bloque 1: Mis puntos (Andrés Felipe) =====
-// (agrega aquí solo tus imports)
+import PuntosCard from './fidelizacion/components/PuntosCard'
 
 // ===== IMPORTS · Bloque 2: Campañas (Jorge Chaves) =====
 import { CampanasLista } from '@/features/mercadeo/campana'
@@ -19,7 +19,7 @@ import styles from './MercadeoPage.module.css'
 function MercadeoPage() {
   // ===== ESTADO · Bloque 1: Mis puntos (Andrés Felipe) =====
   // (agrega aquí solo tu estado o hooks)
-
+  
   // ===== ESTADO · Bloque 3: Recompensas (José Javier) =====
   // (agrega aquí solo tu estado o hooks)
 
@@ -36,7 +36,7 @@ function MercadeoPage() {
       </header>
 
       {/* ===== BLOQUE 1: Mis puntos (Andrés Felipe) ===== */}
-      {/* (agrega aquí solo tu componente) */}
+      <PuntosCard />
 
       {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
       <CampanasLista />
